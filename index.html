@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="sunset">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#111923" />
+  <title>LA Fashion Life — Streetwear Story</title>
+  <meta name="description" content="Build your streetwear business, style your character and explore a sunny open-world Los Angeles." />
+  <meta property="og:title" content="LA Fashion Life" />
+  <meta property="og:description" content="Explore Los Angeles, build a fashion shop, sell streetwear and create your own look." />
+  <meta property="og:image" content="./cover.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./cover.svg" />
+  <style>
+    :root{color-scheme:dark;--ink:#f7f4ee;--muted:#aab4bd;--panel:rgba(14,22,31,.91);--line:rgba(255,255,255,.13);--coral:#ff876f;--gold:#f4c56c;--mint:#8bd8c4}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#b6d4dc;color:var(--ink);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}button{font:inherit;color:inherit;cursor:pointer}#game{position:fixed;inset:0}#scene{width:100%;height:100%;display:block;touch-action:none;outline:none}
+    .topbar{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:12px}.brand,.stats,.tools{pointer-events:auto;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:16px;box-shadow:0 12px 38px #08111b38}.brand{padding:11px 15px;min-width:180px}.brand strong{display:block;font-size:15px;letter-spacing:.08em}.brand small{color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.stats{display:flex;gap:18px;padding:10px 15px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.stat b{font-size:16px}.tools{display:flex;gap:6px;padding:6px}.tool{border:1px solid transparent;background:#ffffff0b;padding:8px 11px;border-radius:10px}.tool.active,.tool:hover{background:#ff876f24;border-color:#ff876f80;color:#ffd1c6}
+    #status{position:absolute;top:92px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#101a25c9;border:1px solid #ffffff20;border-radius:99px;color:#fff;font-size:12px;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(12px)}
+    .panel{position:absolute;right:18px;top:118px;bottom:96px;width:min(370px,calc(100vw - 36px));background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 18px 60px #07101a66;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,opacity .25s}.panel.hidden{transform:translateX(calc(100% + 28px));opacity:0;pointer-events:none}.panel-head{padding:16px 17px 12px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--coral);font-weight:800}.panel-head h2{margin:4px 0 2px;font-size:21px}.panel-head p{margin:0;color:var(--muted);font-size:12px}.tabs{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line)}.tab{flex:1;border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:8px 6px;color:var(--muted)}.tab.active{background:#ff876f20;color:#ffd4ca;border-color:#ff876f77}.list{padding:10px 12px 18px;overflow:auto;display:grid;gap:8px}.item{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#ffffff07}.swatch{width:40px;height:40px;border-radius:11px;border:1px solid #ffffff35;display:grid;place-items:center;font-size:18px;box-shadow:inset 0 0 14px #0002}.item strong{display:block;font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.item-actions{display:flex;flex-direction:column;gap:5px}.mini{border:0;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:800;background:var(--coral);color:#261914;white-space:nowrap}.mini.alt{background:#ffffff15;color:var(--ink);border:1px solid var(--line)}.mini:disabled{opacity:.35;cursor:not-allowed}.panel-foot{padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+    .bottom{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}.hint,.mission{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 13px;backdrop-filter:blur(14px);pointer-events:auto}.hint{color:var(--muted);font-size:11px}.key{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid #ffffff35;border-radius:6px;color:#fff;font-weight:800;margin:0 2px}.mission{max-width:280px}.mission b{display:block;color:var(--gold);font-size:10px;letter-spacing:.13em;text-transform:uppercase}.mission span{font-size:12px}.mobile-pad{position:absolute;left:18px;bottom:82px;display:none;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px}.mobile-pad button{background:#101a25b8;border:1px solid #ffffff30;border-radius:12px;font-size:18px;touch-action:none}.mobile-pad button[data-dir="up"]{grid-column:2}.mobile-pad button[data-dir="left"]{grid-column:1;grid-row:2}.mobile-pad button[data-dir="down"]{grid-column:2;grid-row:2}.mobile-pad button[data-dir="right"]{grid-column:3;grid-row:2}.mobile-actions{position:absolute;right:20px;bottom:90px;display:none;gap:8px}.mobile-actions button{background:#101a25c9;border:1px solid #ffffff35;border-radius:50%;width:48px;height:48px;font-weight:800}
+    #loading{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#162536,#344f5a);z-index:10;transition:opacity .5s}.load-card{text-align:center;padding:28px}.load-card h1{font-size:clamp(28px,6vw,54px);margin:0;letter-spacing:-.05em}.load-card p{color:#b9c9ce}.loader{height:4px;width:180px;background:#ffffff20;border-radius:9px;margin:18px auto;overflow:hidden}.loader i{display:block;width:45%;height:100%;background:var(--coral);animation:load 1s infinite ease-in-out}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(240%)}}
+    @media(max-width:760px){.topbar{left:10px;right:10px;top:10px;flex-wrap:wrap}.brand{min-width:0;padding:8px 10px}.brand strong{font-size:12px}.stats{padding:7px 9px;gap:10px}.stat b{font-size:13px}.tools{padding:4px}.tool{padding:7px 8px;font-size:11px}.panel{right:10px;top:112px;bottom:120px;width:min(350px,calc(100vw - 20px))}.bottom{left:10px;right:10px;bottom:10px}.hint{font-size:9px;padding:8px}.mission{display:none}.mobile-pad,.mobile-actions{display:grid}.mobile-actions{display:flex}.item{padding:8px}.status{top:106px}}
+  </style>
+</head>
+<body>
+<div id="game">
+  <canvas id="scene" aria-label="3D Los Angeles game world"></canvas>
+  <div class="topbar">
+    <div class="brand"><strong>LA FASHION LIFE</strong><small>Streetwear story · Los Angeles</small></div>
+    <div class="stats">
+      <div class="stat"><small>Wallet</small><b id="cash">$500</b></div>
+      <div class="stat"><small>Sales</small><b id="sales">$0</b></div>
+      <div class="stat"><small>Pieces sold</small><b id="sold">0</b></div>
+    </div>
+    <div class="tools">
+      <button class="tool active" id="camThird" title="Third person">3rd</button>
+      <button class="tool" id="camFirst" title="First person">1st</button>
+      <button class="tool" id="panelToggle" title="Open wardrobe and shop">Closet</button>
+    </div>
+  </div>
+  <div id="status">Loading Los Angeles…</div>
+  <aside class="panel" id="panel">
+    <div class="panel-head"><div class="eyebrow">Your streetwear business</div><h2 id="panelTitle">The shop floor</h2><p id="panelSubtitle">Buy stock, sell to customers, or build your look.</p></div>
+    <div class="tabs"><button class="tab active" data-tab="shop">Shop stock</button><button class="tab" data-tab="wardrobe">My wardrobe</button></div>
+    <div class="list" id="itemList"></div>
+    <div class="panel-foot" id="panelFoot">Tip: selling a piece earns its retail price. Restock costs less.</div>
+  </aside>
+  <div class="mobile-pad"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+  <div class="mobile-actions"><button id="mobileInteract">E</button><button id="mobileCamera">3D</button></div>
+  <div class="bottom"><div class="hint"><span class="key">W A S D</span> move <span class="key">Mouse</span> look <span class="key">E</span> shop <span class="key">C</span> camera <span class="key">I</span> closet</div><div class="mission"><b>Today's goal</b><span>Sell 5 pieces and find your signature look.</span></div></div>
+</div>
+<div id="loading"><div class="load-card"><div class="eyebrow">Welcome to California</div><h1>LA FASHION LIFE</h1><p>Building your city, your shop and your style…</p><div class="loader"><i></i></div></div></div>
+<script src="./client.js"></script>
+</body>
+</html>
